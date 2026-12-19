@@ -51,6 +51,7 @@ test("branded email escapes dynamic content and accepts only HTTPS actions", () 
     actionUrl: "https://legacies.global/onboarding/progress",
   });
   assert.match(html, /assets\/img\/legacies-global-logo\.png/);
+  assert.match(html, /width="120" height="120"/);
   assert.match(html, /&lt;Accepted&gt;/);
   assert.match(html, /Hello &lt;maker&gt; &amp; welcome\./);
   assert.throws(() => workflow.renderBrandedEmail({
@@ -309,7 +310,7 @@ test("default Resend transport posts branded messages and records provider failu
       pool: fakePool(),
       env: {
         RESEND_API_KEY: "re_test_key",
-        RESEND_FROM: "Legacies Global <applications@example.com>",
+        RESEND_FROM: "Application <applications@example.com>",
       },
     });
     const response = fakeResponse();
@@ -323,7 +324,8 @@ test("default Resend transport posts branded messages and records provider failu
     assert.equal(requests.length, 2);
     assert.ok(requests.every(({ url }) => url === "https://api.resend.com/emails"));
     assert.ok(requests.every(({ options }) => options.headers.Authorization === "Bearer re_test_key"));
-    assert.ok(requests.every(({ options }) => options.body.includes("Legacies Global")));
+    assert.ok(requests.every(({ options }) =>
+      JSON.parse(options.body).from === "Legacies Global <applications@example.com>"));
   } finally {
     globalThis.fetch = originalFetch;
   }
