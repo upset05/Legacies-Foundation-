@@ -99,6 +99,11 @@ function requestIp(request) {
 
 async function sendResendEmail(env, message) {
   if (!env.RESEND_API_KEY || !env.RESEND_FROM) throw new Error("Resend environment is not configured.");
+  const configuredSender = String(env.RESEND_FROM).trim();
+  const senderAddress = configuredSender.match(/<([^<>]+)>/)?.[1] ?? configuredSender;
+  if (!/^[^\s<>@]+@[^\s<>@]+$/.test(senderAddress)) {
+    throw new Error("Resend sender address is invalid.");
+  }
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
@@ -106,7 +111,7 @@ async function sendResendEmail(env, message) {
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      from: env.RESEND_FROM,
+      from: `Legacies Global <${senderAddress}>`,
       to: [message.recipient],
       subject: message.subject,
       html: message.html,

@@ -42,6 +42,10 @@ Hostinger restarts the Node.js app after environment changes. Confirm the new en
 
 In Resend, add and verify the sender domain before enabling real delivery. Resend will show the DNS records required for verification; add those records in Hostinger DNS without replacing existing website, mail, or verification records. Set `RESEND_FROM` to an address on the verified domain. Keep the API key only in hPanel's environment settings.
 
+Onboarding notifications always use the display name **Legacies Global**, regardless of the label in `RESEND_FROM`. The email itself includes the Legacies Global logo hosted on the website.
+
+The circular sender avatar shown by some inboxes is separate from the email content and cannot be set by the HTML template. For inboxes that support BIMI, Google requires a BIMI-compliant SVG logo, domain authentication, a DMARC policy of `quarantine` or `reject` applied to 100% of mail, and a qualifying VMC or CMC certificate. The current DMARC policy should not be tightened until SPF/DKIM alignment and the effect on all domain mail have been reviewed; changing it can affect delivery for other senders using `legacies.global`. See [Google's BIMI requirements](https://knowledge.workspace.google.com/admin/security/set-up-bimi).
+
 The workflow sends:
 
 - A branded receipt to the applicant and an application notice to the admin after submission.
