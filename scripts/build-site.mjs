@@ -34,6 +34,7 @@ const staticFiles = [
   "llms.txt",
   "index.md",
   ".well-known",
+  "Logo.svg",
   "favicon.ico",
   "favicon.svg",
   "apple-touch-icon.png",
