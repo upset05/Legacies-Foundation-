@@ -91,22 +91,18 @@ function prefersMarkdown(header = "") {
 
 const port = Number(process.env.PORT || 3000);
 if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error("PORT must be a valid TCP port.");
-startApplication().catch(error => {
-  console.error("Legacies Global could not start.", error);
-  process.exitCode = 1;
-  if (databasePool) {
-    databasePool.end().catch(closeError => {
-      console.error("Legacies MySQL pool could not be closed after startup failed.", closeError);
-    });
-  }
-});
+startApplication();
 
-async function startApplication() {
-  if (!databasePool) console.warn("Hostinger MySQL is not configured; application requests cannot be stored.");
-  if (databasePool) await initializeApplicationSchema(databasePool);
+function startApplication() {
   app.listen(port, "0.0.0.0", () => {
     console.log(`Legacies Global site listening on port ${port}.`);
   });
+  if (!databasePool) console.warn("Hostinger MySQL is not configured; application requests cannot be stored.");
+  if (databasePool) {
+    initializeApplicationSchema(databasePool)
+      .then(() => console.log("Legacies application database schema is ready."))
+      .catch(error => console.error("Legacies application database schema could not be initialized.", error));
+  }
 }
 
 async function initializeApplicationSchema(pool) {

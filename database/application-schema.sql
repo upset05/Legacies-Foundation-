@@ -1,4 +1,4 @@
-CREATE TABLE applicant_accounts (
+CREATE TABLE IF NOT EXISTS applicant_accounts (
     id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
     email VARCHAR(254) NOT NULL,
     password_hash VARCHAR(255) NULL,
@@ -8,7 +8,7 @@ CREATE TABLE applicant_accounts (
     UNIQUE KEY uq_applicant_accounts_email (email)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE applications (
+CREATE TABLE IF NOT EXISTS applications (
     id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
     applicant_id BIGINT UNSIGNED NULL,
     full_name VARCHAR(120) NOT NULL,
@@ -33,7 +33,7 @@ CREATE TABLE applications (
         ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE applicant_tokens (
+CREATE TABLE IF NOT EXISTS applicant_tokens (
     id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
     applicant_id BIGINT UNSIGNED NOT NULL,
     token_hash CHAR(64) NOT NULL,
@@ -49,7 +49,7 @@ CREATE TABLE applicant_tokens (
         ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE email_notifications (
+CREATE TABLE IF NOT EXISTS email_notifications (
     id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
     application_id BIGINT UNSIGNED NULL,
     notification_type ENUM('application_received', 'admin_new_application', 'accepted', 'declined', 'password_reset') NOT NULL,
