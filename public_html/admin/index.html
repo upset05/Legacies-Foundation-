@@ -68,29 +68,43 @@
   </nav>
 </header>
 
-  <main class="editorial-main application-admin">
+  <main class="editorial-main application-admin application-admin-page">
     <p class="breadcrumb"><a href="/">Home</a> / Application review</p>
-    <section class="content-hero">
-      <p class="editorial-kicker">Private workspace</p>
-      <h1 class="editorial-title">Application review</h1>
-      <p class="editorial-lede">Review partner applications and update each applicant's decision.</p>
-    </section>
-    <section class="editorial-section" id="adminLoginSection" aria-labelledby="adminLoginTitle">
-      <h2 id="adminLoginTitle">Admin sign in</h2>
-      <form class="partner-form" id="adminLoginForm">
-        <div><label for="adminUsername">Username</label><input id="adminUsername" name="username" autocomplete="username" required maxlength="120"></div>
-        <div><label for="adminPassword">Password</label><input id="adminPassword" name="password" type="password" autocomplete="current-password" required maxlength="200"></div>
-        <button class="submit-btn" type="submit">Sign in</button>
-        <p class="form-status" id="adminLoginStatus" role="status" aria-live="polite"></p>
-      </form>
+    <section class="admin-login-shell" id="adminLoginSection" aria-labelledby="adminLoginTitle">
+      <div class="admin-login-intro">
+        <p class="editorial-kicker">Legacies Global · Private workspace</p>
+        <h1 class="editorial-title" id="adminLoginTitle">A thoughtful review starts here.</h1>
+        <p>Welcome to your partner application desk. Review each practice with care and keep every next step considered.</p>
+        <div class="admin-login-assurance"><span aria-hidden="true"></span> Secure administrator access</div>
+      </div>
+      <div class="admin-login-panel">
+        <p class="editorial-kicker">Administrator access</p>
+        <h2>Sign in</h2>
+        <p class="admin-panel-copy">Use your private credentials to continue to the review desk.</p>
+        <form class="partner-form" id="adminLoginForm">
+          <div><label for="adminUsername">Username</label><input id="adminUsername" name="username" autocomplete="username" required maxlength="120"></div>
+          <div><label for="adminPassword">Password</label><input id="adminPassword" name="password" type="password" autocomplete="current-password" required maxlength="200"></div>
+          <button class="submit-btn" type="submit">Enter review desk <span aria-hidden="true">→</span></button>
+          <p class="form-status" id="adminLoginStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
     </section>
     <section class="editorial-section" id="adminDashboard" aria-labelledby="adminDashboardTitle" hidden>
-      <div class="application-admin-heading">
-        <div><h2 id="adminDashboardTitle">Applications</h2><p>Most recent 200 applications. Status changes notify applicants by email.</p></div>
+      <div class="admin-dashboard-header">
+        <div class="admin-dashboard-title">
+          <p class="editorial-kicker">Legacies Global · Partner relations</p>
+          <h1 id="adminDashboardTitle">Application review</h1>
+          <p>Every practice has a story. Take a moment to review each one.</p>
+        </div>
         <div class="application-admin-actions">
-          <button class="editorial-cta application-secondary-button" type="button" id="refreshApplications">Refresh</button>
+          <button class="editorial-cta application-secondary-button" type="button" id="refreshApplications"><span aria-hidden="true">↻</span> Refresh</button>
           <button class="editorial-cta application-secondary-button" type="button" id="adminSignOut">Sign out</button>
         </div>
+      </div>
+      <div class="admin-review-note">
+        <span class="admin-review-mark" aria-hidden="true">L</span>
+        <div><p class="admin-review-note-title">The review desk</p><p>Applications are shown 50 at a time. Status changes notify applicants by email.</p></div>
+        <span class="admin-private-label"><span aria-hidden="true"></span> Private</span>
       </div>
       <p class="form-status" id="adminDashboardStatus" role="status" aria-live="polite"></p>
       <div class="application-list" id="applicationList" aria-live="polite"></div>

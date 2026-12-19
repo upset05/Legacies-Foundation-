@@ -15,6 +15,7 @@ import {
 const SESSION_COOKIE = "__Host-legacies_session";
 const SESSION_AGE_MS = 8 * 60 * 60 * 1000;
 const RATE_WINDOW_MS = 60 * 60 * 1000;
+const applicationEmailSubject = "We received your Legacies Global application";
 const rateCounts = new Map();
 const applicationNoticeTypes = new Set(["application_received", "admin_new_application", "accepted", "declined"]);
 
@@ -135,7 +136,7 @@ function notificationContent(application, type, token, env) {
 
   if (type === "application_received") {
     recipient = email;
-    subject = "We received your Legacies Global application";
+    subject = applicationEmailSubject;
     heading = "Your application is with us.";
     message = `Hello ${name},\n\nThank you for taking the time to introduce your practice to Legacies Global. We have received your application and our team will review it. We will email you when there is an update.`;
   } else if (type === "admin_new_application") {
@@ -160,7 +161,7 @@ function notificationContent(application, type, token, env) {
     actionLabel = "Review application";
   } else if (type === "accepted") {
     recipient = email;
-    subject = "An invitation from Legacies Global";
+    subject = applicationEmailSubject;
     heading = "We would love to continue the conversation.";
     message = `Hello ${name},\n\nWe are pleased to let you know that your application has been accepted for the next stage. ${token ? "Use the private link below to set up your applicant account and follow your onboarding progress." : "Sign in to your applicant account using the link below to follow your onboarding progress."}`;
     actionUrl = token
