@@ -1009,3 +1009,41 @@ body[data-site="home"] .notify-btn:active { transform: translateY(0) scale(.985)
   .atlas-lens-card, .atlas-lens-card img { transition: none; }
   .atlas-lens-card:hover { transform: none; }
 }
+
+.application-admin-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+.application-admin-heading h2 { margin-bottom: 8px; }
+.application-admin-heading p { color: var(--text-secondary); font-size: 14px; line-height: 1.6; }
+.application-admin-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.application-secondary-button { margin-top: 0; border: 1px solid var(--border-med); background: transparent; color: var(--text-primary) !important; cursor: pointer; }
+.application-list { display: grid; gap: 18px; margin-top: 24px; }
+.application-card { padding: 26px; border: 1px solid var(--border-med); border-radius: 18px; background: var(--card-bg); }
+.application-card h3 { margin: 8px 0; font-family: var(--font-display); font-size: 1.55rem; font-weight: 400; }
+.application-card h4 { margin: 20px 0 6px; font-size: 13px; letter-spacing: .04em; }
+.application-card .editorial-kicker { margin-bottom: 6px; }
+.application-meta, .application-copy { color: var(--text-secondary); font-size: 14px; line-height: 1.7; overflow-wrap: anywhere; }
+.application-links { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 12px; }
+.application-status-form { display: flex; align-items: end; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+.application-status-form label { display: grid; gap: 7px; color: var(--text-secondary); font-size: 13px; }
+.application-status-form select { min-width: 180px; min-height: 44px; padding: 10px 12px; border: 1px solid var(--border-med); border-radius: 10px; background: var(--bg-secondary); color: var(--text-primary); font: inherit; }
+.application-status-form .submit-btn { min-height: 44px; }
+.application-notifications { display: grid; gap: 10px; padding-left: 20px; color: var(--text-secondary); font-size: 13px; }
+.application-notifications li { padding-left: 2px; }
+.application-retry-button { margin-left: 12px; padding: 5px 10px; border: 1px solid var(--border-med); border-radius: 999px; background: transparent; color: var(--text-primary); cursor: pointer; }
+.application-recovery { max-width: 760px; margin-top: 28px; color: var(--text-secondary); }
+.application-recovery summary { cursor: pointer; }
+.application-recovery form { margin-top: 18px; }
+.application-progress-track { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 0; margin: 24px 0; list-style: none; }
+.application-progress-track li { display: grid; justify-items: start; gap: 10px; color: var(--text-tertiary); font-size: 13px; }
+.application-progress-marker { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid var(--border-med); border-radius: 50%; font-weight: 600; }
+.application-progress-track li[data-state="complete"] .application-progress-marker,
+.application-progress-track li[data-state="current"] .application-progress-marker { border-color: var(--link); background: var(--link); color: #fff; }
+.application-progress-track li[data-state="current"] { color: var(--text-primary); font-weight: 600; }
+
+@media (max-width: 640px) {
+  .application-admin-heading { flex-direction: column; }
+  .application-card { padding: 20px; }
+  .application-status-form { align-items: stretch; flex-direction: column; }
+  .application-status-form select, .application-status-form .submit-btn { width: 100%; }
+  .application-progress-track { gap: 6px; }
+  .application-progress-track li { font-size: 11px; }
+}

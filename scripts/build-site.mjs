@@ -17,6 +17,7 @@ const routes = [
   "across-borders",
   "showcases",
   "onboarding",
+  "admin",
   "privacy",
   "about",
   "contact",
@@ -33,7 +34,6 @@ const staticFiles = [
   "llms.txt",
   "index.md",
   ".well-known",
-  ".htaccess",
   "favicon.ico",
   "favicon.svg",
   "apple-touch-icon.png",
@@ -211,11 +211,6 @@ for (const item of [...routes, ...staticFiles, "data/partners.json", "REPLACE_WI
   const source = path.join(root, item);
   if (await exists(source)) await cp(source, path.join(output, item), { recursive: true });
 }
-for (const item of ["api/apply.php", "api/contact.php", "api/mcp.php", "api/_shared.php"]) {
-  const source = path.join(root, item);
-  if (await exists(source)) await cp(source, path.join(output, item), { recursive: true });
-}
-
 const partialsDirectory = path.join(root, "partials");
 const sharedHead = await readFile(path.join(partialsDirectory, "shared-head.html"), "utf8");
 const headerPartial = await readFile(path.join(partialsDirectory, "site-header.html"), "utf8");

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" data-file-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Applicant progress | Legacies Global</title>
+  <meta name="description" content="Sign in to follow your Legacies Global application and onboarding progress.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <link rel="canonical" href="https://legacies.global/onboarding/progress">
+  <link rel="stylesheet" href="/styles.css">
+  <!-- SITE_HEAD_SHARED -->
+</head>
+<body data-theme="dark" data-shared-theme="true">
+  <!-- SITE_HEADER -->
+  <main class="editorial-main applicant-portal">
+    <p class="breadcrumb"><a href="/">Home</a> / <a href="/onboarding">Join Legacies</a> / Applicant progress</p>
+    <section class="content-hero">
+      <p class="editorial-kicker">A considered process, at every step.</p>
+      <h1 class="editorial-title">Your application journey</h1>
+      <p class="editorial-lede">Sign in to see the latest update on your Legacies Global application.</p>
+    </section>
+    <section class="editorial-section" id="applicantSignInSection" aria-labelledby="applicantSignInTitle">
+      <h2 id="applicantSignInTitle">Applicant sign in</h2>
+      <p>Applicant accounts are created after an application is accepted. Use the private account link in your invitation email to choose a password.</p>
+      <form class="partner-form" id="applicantLoginForm">
+        <div><label for="applicantEmail">Email</label><input id="applicantEmail" name="email" type="email" autocomplete="email" required maxlength="254"></div>
+        <div><label for="applicantPassword">Password</label><input id="applicantPassword" name="password" type="password" autocomplete="current-password" required maxlength="200"></div>
+        <button class="submit-btn" type="submit">Sign in</button>
+        <p class="form-status" id="applicantLoginStatus" role="status" aria-live="polite"></p>
+      </form>
+      <details class="application-recovery">
+        <summary>Forgot your password?</summary>
+        <form class="partner-form" id="applicantRecoveryForm">
+          <div><label for="recoveryEmail">Account email</label><input id="recoveryEmail" name="email" type="email" autocomplete="email" required maxlength="254"></div>
+          <button class="editorial-cta application-secondary-button" type="submit">Send a reset link</button>
+          <p class="form-status" id="applicantRecoveryStatus" role="status" aria-live="polite"></p>
+        </form>
+      </details>
+    </section>
+    <section class="editorial-section" id="applicantCredentialSection" aria-labelledby="applicantCredentialTitle" hidden>
+      <h2 id="applicantCredentialTitle">Set your password</h2>
+      <p id="applicantCredentialDescription">Choose a password with at least 12 characters to open your private onboarding progress page.</p>
+      <form class="partner-form" id="applicantCredentialForm">
+        <div><label for="newApplicantPassword">New password</label><input id="newApplicantPassword" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="200" required></div>
+        <button class="submit-btn" type="submit" id="applicantCredentialButton">Save password</button>
+        <p class="form-status" id="applicantCredentialStatus" role="status" aria-live="polite"></p>
+      </form>
+      <button class="editorial-cta application-secondary-button" type="button" id="backToApplicantSignIn">Back to sign in</button>
+    </section>
+    <section class="editorial-section" id="applicantProgressSection" aria-labelledby="applicantProgressTitle" hidden>
+      <div class="application-admin-heading">
+        <div><h2 id="applicantProgressTitle">Your progress</h2><p>Your application details remain private to you and the Legacies review team.</p></div>
+        <button class="editorial-cta application-secondary-button" type="button" id="applicantSignOut">Sign out</button>
+      </div>
+      <p class="form-status" id="applicantProgressStatus" role="status" aria-live="polite"></p>
+      <div class="application-list" id="applicantApplications"></div>
+    </section>
+  </main>
+  <!-- SITE_FOOTER -->
+  <!-- SITE_SCRIPT -->
+  <script src="/assets/js/applicant-portal.js" defer></script>
+</body>
+</html>

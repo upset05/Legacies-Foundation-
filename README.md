@@ -1,25 +1,16 @@
 # Legacies Global website
 
-This is a static HTML, CSS and vanilla JavaScript site. Run `npm ci` followed by `npm run build` to assemble the shared header, navigation, footer and metadata into every page, render Showcase cards, create WebP image variants and prepare both `dist/` and the committed, deploy-ready `public_html/` folder. `public_html/` contains complete static pages and their assets plus small PHP endpoints; it does not need Node.js, Express or a server-side build step at runtime.
+This site uses static HTML, CSS and vanilla JavaScript for its pages, served by an Express application on Hostinger Node.js 22. Run `npm ci` followed by `npm run build` to assemble shared page elements, render Showcase cards, create WebP image variants, and prepare `dist/`. Hostinger builds the connected Git branch and starts `server.js`; the Express API uses Hostinger MySQL for applications and Resend for email.
 
-For a complete local preview with working clean URLs and navigation, run `npm run preview` and open `http://127.0.0.1:4173/`. In VS Code, press F5 to start that preview and open it in Chrome. Direct `file://` previews remain static; PHP forms require a PHP-enabled web server.
+For a complete local preview with working clean URLs and navigation, run `npm run preview` and open `http://127.0.0.1:4173/`. In VS Code, press F5 to start that preview and open it in Chrome. Direct `file://` previews remain static; API endpoints require the Express server.
 
-## Hostinger static deployment
+## Hostinger Node.js deployment
 
-The website's document root is Hostinger's `/domains/legacies.global/public_html` (the exact account path may differ). The generated `public_html/` folder is the deploy bundle: its `index.html`, `.htaccess`, `assets/`, `api/` and route folders belong directly in the document root.
+The live site is `legacies.global`, hosted as a Node.js/Express application. Hostinger's Git auto-deployment is connected to the repository's `main` branch and runs the build before restarting `server.js`. Keep the `.hostinger/site.json` target in sync with this configuration.
 
-Hostinger's Git deployment directory is a **destination** folder, not a source-subfolder selector. Deploy the contents of the bundle from a branch where they are at the repository root. To create or refresh that branch after building on `main`:
+The build script recreates both `dist/` and `public_html/`; do not run it in a working tree with deploy-folder edits you need to preserve. Hostinger serves `dist/` through Express. PHP files are not included in the Node deployment.
 
-```powershell
-npm run build
-$bundleCommit = git subtree split --prefix=public_html main
-git branch -f hostinger-static $bundleCommit
-git push origin hostinger-static --force
-```
-
-In hPanel, set Git auto-deployment to branch `hostinger-static` and the document-root destination (leave the directory blank). Do not deploy the full source repository as a static site: its root contains build templates and project files. Do not put the bundle in an additional nested `public_html/public_html/`.
-
-The static bundle uses `.htaccess` for HTTPS/non-www redirects, clean URLs, PHP form routes, and the custom 404. The forms send with PHP `mail()` to `legacies@legacies.global`; enable PHP and configure the sending mailbox and SPF/DKIM in hPanel. No mail password or API secret is stored in this repository.
+The contact and partner application endpoints use Resend. The onboarding application workflow stores submissions in Hostinger MySQL and includes a private admin dashboard and applicant progress accounts; follow [APPLICATIONS_SETUP.md](./APPLICATIONS_SETUP.md) to finish secure environment configuration. Never put API keys or database passwords in Git, chat, or a public folder.
 
 ## Publishing a partner profile in under five minutes
 
@@ -35,9 +26,13 @@ Legacies Showcases is a curated edit of exceptional pieces; Legacies Across Bord
 
 The Legacies Atlas uses two locally hosted Pexels photographs as illustrative editorial references, not as images of Legacies partners or collections. They are credited on the page and may be used on websites under the [Pexels License](https://www.pexels.com/license/): [traditional attire portrait](https://www.pexels.com/photo/man-in-traditional-attire-on-a-sunny-street-39634272/) and [colorful traditional clothing portrait](https://www.pexels.com/photo/smiling-woman-in-traditional-clothes-on-street-10698019/).
 
+The Atlas globe uses simplified country polygons from [Natural Earth](https://www.naturalearthdata.com/) via [datasets/geo-countries](https://github.com/datasets/geo-countries), available under the MIT license. Country boundaries are illustrative, not authoritative; selecting a region or country centers and highlights that area on the globe.
+
 ## Configuration
 
-Node is used only for the optional local assembly step; no Node process or Express package is needed on Hostinger at runtime. Review [MIGRATION.md](./MIGRATION.md) before changing DNS or moving off GitHub Pages.
+Hostinger runs the Node.js application from Git. Review [MIGRATION.md](./MIGRATION.md) before changing DNS or moving hosting providers.
+
+For the partner application database, admin review dashboard, applicant progress accounts and Resend email setup, follow [APPLICATIONS_SETUP.md](./APPLICATIONS_SETUP.md).
 
 ## Agent-readable resources
 

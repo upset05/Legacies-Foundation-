@@ -218,6 +218,12 @@ if (form && statusMessage) {
       });
       const result = await response.json();
       if (!response.ok || result.ok !== true) throw new Error(result.error || "Your application could not be sent.");
+      if (result.notificationsSent !== true) {
+        statusMessage.textContent = result.message || "Your application was saved, but we could not confirm email delivery. Our team will follow up; please do not submit it again.";
+        submitButton.textContent = "Application saved";
+        submitButton.disabled = true;
+        return;
+      }
       window.location.assign("/onboarding/thank-you");
     } catch (error) {
       statusMessage.textContent = `${error.message} Please email `;
