@@ -165,6 +165,7 @@ test("Express application endpoint saves first and sends both branded notificati
   assert.equal(pool.statements.filter(sql => sql.startsWith("INSERT INTO applications")).length, 1);
   assert.equal(pool.statements.filter(sql => sql.includes("INSERT INTO email_notifications")).length, 2);
   assert.equal(messages.length, 2);
+  assert.equal(messages[0].subject, "We received your Legacies Global application");
   assert.ok(messages.every(message => message.html.includes("Legacies Global")));
 });
 
@@ -594,5 +595,6 @@ test("admin acceptance creates an applicant setup token and sends a branded invi
   assert.equal(response.statusCode, 200);
   assert.equal(response.payload.notificationSent, true);
   assert.ok(statements.some(sql => sql.startsWith("INSERT INTO applicant_tokens")));
+  assert.equal(messages[0].subject, "We received your Legacies Global application");
   assert.match(messages[0].html, /onboarding\/progress\?token=[a-f0-9]{64}/);
 });
